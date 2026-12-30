@@ -1,0 +1,844 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090B14">
+
+  <title>CricHammer | Create. Bid. Conquer.</title>
+
+  <link rel="icon" type="image/png" href="assets/logo.jpeg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header class="navbar">
+    <a href="#" class="brand">
+      <img src="assets/logo.jpeg" alt="CricHammer Logo">
+      <span>CRIC<span class="brand-gold">HAMMER</span></span>
+    </a>
+
+    <div class="nav-right">
+      <span class="online-indicator"></span>
+      <span class="nav-status">IPL AUCTION ARENA</span>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          THE ULTIMATE IPL AUCTION EXPERIENCE
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <h1>
+          BUILD YOUR<br>
+          <span class="gradient-text">DREAM TEAM.</span>
+        </h1>
+
+        <p class="hero-description">
+          Ten franchises. Hundreds of players. Unlimited strategies.
+          Bring your friends together and experience the thrill of an
+          IPL mega auction.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-button" id="createRoomBtn">
+            <span>CREATE ROOM</span>
+            <span class="button-arrow">↗</span>
+          </button>
+
+          <button class="secondary-button" id="joinRoomBtn">
+            JOIN ROOM
+          </button>
+        </div>
+
+        <div class="hero-note">
+          <span class="note-dot"></span>
+          PRIVATE MULTIPLAYER AUCTIONS · PLAY WITH FRIENDS
+        </div>
+
+      </div>
+
+      <div class="hero-logo">
+        <div class="logo-orbit orbit-one"></div>
+        <div class="logo-orbit orbit-two"></div>
+        <img src="assets/logo.jpeg" alt="CricHammer Emblem">
+        <div class="logo-caption">CREATE. BID. CONQUER.</div>
+      </div>
+
+    </section>
+
+    <section class="auction-formats">
+
+      <div class="section-heading">
+        <span class="section-kicker">CHOOSE YOUR BATTLE</span>
+        <h2>THE AUCTION FORMATS</h2>
+        <p>Two formats. One ultimate auction experience.</p>
+      </div>
+
+      <div class="format-grid">
+
+        <article class="format-card mega-card">
+          <div class="format-top">
+            <span class="format-label">THE BIG ONE</span>
+            <span class="format-icon">♛</span>
+          </div>
+
+          <h3>MEGA AUCTION</h3>
+
+          <div class="format-purse">
+            <span>FRANCHISE PURSE</span>
+            <strong>₹200 <small>CR</small></strong>
+          </div>
+
+          <div class="format-details">
+            <div>
+              <strong>500</strong>
+              <span>PLAYERS</span>
+            </div>
+            <div>
+              <strong>18–25</strong>
+              <span>SQUAD SIZE</span>
+            </div>
+            <div>
+              <strong>8</strong>
+              <span>OVERSEAS MAX</span>
+            </div>
+          </div>
+
+          <div class="format-footer">BUILD YOUR FRANCHISE FROM SCRATCH</div>
+        </article>
+
+        <article class="format-card mini-card">
+          <div class="format-top">
+            <span class="format-label">THE STRATEGIC ONE</span>
+            <span class="format-icon">⚡</span>
+          </div>
+
+          <h3>MINI AUCTION</h3>
+
+          <div class="format-purse">
+            <span>FRANCHISE PURSE</span>
+            <strong>₹100 <small>CR</small></strong>
+          </div>
+
+          <div class="format-details">
+            <div>
+              <strong>350</strong>
+              <span>PLAYERS</span>
+            </div>
+            <div>
+              <strong>18–25</strong>
+              <span>SQUAD SIZE</span>
+            </div>
+            <div>
+              <strong>8</strong>
+              <span>OVERSEAS MAX</span>
+            </div>
+          </div>
+
+          <div class="format-footer">EVERY BID COUNTS</div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="franchises-section">
+      <div class="section-heading">
+        <span class="section-kicker">10 FRANCHISES. ONE CHAMPION.</span>
+        <h2>CHOOSE YOUR LEGACY</h2>
+      </div>
+
+      <div class="franchise-strip">
+        <span>CSK</span>
+        <span>MI</span>
+        <span>RCB</span>
+        <span>KKR</span>
+        <span>SRH</span>
+        <span>RR</span>
+        <span>DC</span>
+        <span>PBKS</span>
+        <span>GT</span>
+        <span>LSG</span>
+      </div>
+    </section>
+
+    <!-- CRICHAMMER MULTIPLAYER LOBBY -->
+    <section class="lobby-screen" id="lobbyScreen" hidden>
+
+      <div class="lobby-header">
+        <div>
+          <span class="section-kicker">YOUR AUCTION ARENA</span>
+          <h1>ROOM <span class="gradient-text">LOBBY</span></h1>
+          <p>Build your franchise before the hammer falls.</p>
+        </div>
+
+        <div class="lobby-room-code">
+          <span>ROOM CODE</span>
+          <strong id="lobbyRoomCode">------</strong>
+          <button id="copyRoomCodeBtn" type="button">COPY CODE</button>
+        </div>
+      </div>
+
+      <div class="lobby-info-grid">
+        <div class="lobby-info-card">
+          <span>AUCTION FORMAT</span>
+          <strong id="lobbyAuctionType">MEGA AUCTION</strong>
+        </div>
+        <div class="lobby-info-card">
+          <span>FRANCHISE PURSE</span>
+          <strong id="lobbyPurse">₹200 CR</strong>
+        </div>
+        <div class="lobby-info-card">
+          <span>PLAYER POOL</span>
+          <strong id="lobbyPlayerLimit">500 PLAYERS</strong>
+        </div>
+        <div class="lobby-info-card">
+          <span>PARTICIPANTS</span>
+          <strong id="lobbyParticipantCount">0</strong>
+        </div>
+      </div>
+
+      <div class="lobby-layout">
+
+        <div class="lobby-main-card">
+
+          <div class="lobby-card-heading">
+            <div>
+              <span class="section-kicker">PICK YOUR SIDE</span>
+              <h2>SELECT YOUR FRANCHISE</h2>
+            </div>
+            <span class="live-tag">● LIVE</span>
+          </div>
+
+          <p class="lobby-help">
+            Each participant must own a different IPL franchise.
+            Occupied franchises cannot be selected by someone else.
+          </p>
+
+          <div class="lobby-franchise-grid" id="lobbyFranchiseGrid"></div>
+
+          <div class="lobby-selection-status" id="franchiseSelectionStatus">
+            Select your franchise to continue.
+          </div>
+
+          <button class="primary-button lobby-ready-button"
+                  id="readyBtn" type="button" disabled>
+            I'M READY
+            <span>→</span>
+          </button>
+
+        </div>
+
+        <aside class="lobby-side-card">
+
+          <div class="lobby-card-heading">
+            <div>
+              <span class="section-kicker">THE OWNERS</span>
+              <h2>PARTICIPANTS</h2>
+            </div>
+            <span class="participant-count" id="participantCountSmall">0</span>
+          </div>
+
+          <div class="participant-list" id="participantList">
+            <div class="lobby-empty">
+              Waiting for participants...
+            </div>
+          </div>
+
+          <div class="lobby-rule-note">
+            <strong>AUCTION ROOM RULES</strong>
+            <p>Minimum 2 occupied franchises required.</p>
+            <p>Every participant must select a franchise and be ready.</p>
+            <p>Only the host can start the auction.</p>
+          </div>
+
+          <button class="primary-button start-auction-button"
+                  id="startAuctionBtn" type="button" disabled>
+            START AUCTION
+            <span>→</span>
+          </button>
+
+          <p class="host-only-note" id="hostOnlyNote">
+            Waiting for the host to start the auction.
+          </p>
+
+        </aside>
+
+      </div>
+
+      <div class="lobby-footer-note">
+        CRICHAMMER · CREATE. BID. CONQUER.
+      </div>
+
+    </section>
+
+    <!-- CRICHAMMER LIVE AUCTION -->
+    <section class="auction-screen" id="auctionScreen" hidden>
+      <div class="auction-topbar">
+        <div>
+          <span class="section-kicker" id="auctionRoomLabel">CRICHAMMER LIVE ARENA</span>
+          <h1>THE <span class="gradient-text">AUCTION</span></h1>
+          <p id="auctionModeLabel">LIVE PLAYER BIDDING</p>
+        </div>
+        <div class="auction-top-actions">
+  <span class="auction-live-pill" id="auctionLiveStatus">● LIVE</span>
+
+  <button
+    class="auction-control-button"
+    id="pauseAuctionBtn"
+    type="button"
+    hidden>
+    PAUSE AUCTION
+  </button>
+  <button
+  class="auction-control-button sound-toggle-button"
+  id="soundToggleBtn"
+  type="button"
+  aria-label="Mute sound effects">
+  🔊 SOUND ON
+</button>
+
+</div>
+      </div>
+
+      <div class="auction-progress-strip" id="auctionProgressStrip">
+        <div><span>PLAYER POOL</span><strong id="auctionProgressCount">0 / 500</strong></div>
+        <div><span>SOLD</span><strong id="auctionSoldCount">0</strong></div>
+        <div><span>UNSOLD</span><strong id="auctionUnsoldCount">0</strong></div>
+        <div><span>REMAINING</span><strong id="auctionWaitingCount">0</strong></div>
+      </div>
+
+      <div class="auction-main-grid" id="auctionMainGrid">
+        <section class="auction-player-card">
+          <div class="auction-player-card-head">
+            <span class="section-kicker">NOW UNDER THE HAMMER</span>
+            <span class="auction-set-pill" id="auctionPlayerRole">PLAYER</span>
+          </div>
+
+          <div class="auction-player-identity">
+            <div class="auction-player-monogram" id="auctionPlayerMonogram">CH</div>
+            <div>
+              <h2 id="auctionPlayerName">Loading player...</h2>
+              <p id="auctionPlayerMeta">Fetching player details</p>
+            </div>
+          </div>
+
+          <div class="auction-player-facts" id="auctionPlayerFacts"></div>
+
+          <div class="auction-price-row">
+            <div>
+              <span>BASE PRICE</span>
+              <strong id="auctionBasePrice">—</strong>
+            </div>
+            <div class="auction-current-price">
+              <span>CURRENT BID</span>
+              <strong id="auctionCurrentBid">—</strong>
+            </div>
+          </div>
+
+          <div class="auction-timer-wrap">
+            <div class="auction-timer-caption">
+              <span>TIME LEFT</span>
+              <span id="auctionTimerMode">20 SECOND TIMER</span>
+            </div>
+            <div class="auction-timer" id="auctionTimer">20</div>
+            <div class="auction-timer-track">
+              <span id="auctionTimerBar"></span>
+            </div>
+          </div>
+
+          <div class="auction-bidder-line" id="auctionHighestBidder">
+            Waiting for the opening bid
+          </div>
+
+          <div class="auction-bid-actions">
+
+  <button
+    class="auction-control-button"
+    id="skipCurrentPlayerBtn"
+    type="button"
+    onclick="skipCurrentAuctionPlayer()"
+    hidden>
+    SKIP PLAYER
+  </button>
+
+  <button
+    class="auction-control-button"
+    id="endAuctionBtn"
+    type="button"
+    onclick="endCurrentAuction()"
+    hidden>
+    END AUCTION
+  </button>
+
+  <button
+    class="auction-bid-button"
+    id="placeBidBtn"
+    type="button"
+    disabled>
+    BID <span id="nextBidAmount">—</span>
+  </button>
+
+    <p id="auctionBidHint">
+    Each valid bid resets the timer.
+  </p>
+
+</div>
+
+</section>
+
+<aside class="auction-side-column">
+          <section class="auction-panel">
+            <div class="auction-panel-heading">
+              <div>
+                <span class="section-kicker">FRANCHISES</span>
+                <h2>LIVE SQUADS</h2>
+              </div>
+              <span class="live-tag">● LIVE</span>
+            </div>
+            <div class="auction-team-list" id="auctionTeamList">
+              <div class="lobby-empty">Loading franchises...</div>
+            </div>
+          </section>
+
+<section class="auction-panel my-squad-panel">
+
+  <div class="auction-panel-heading">
+    <div>
+      <span class="section-kicker">YOUR FRANCHISE</span>
+      <h2 id="mySquadTitle">MY SQUAD</h2>
+    </div>
+    <span class="live-tag">PRIVATE</span>
+  </div>
+
+  <div class="my-squad-summary" id="mySquadSummary">
+    Loading your squad...
+  </div>
+
+  <div class="my-squad-players" id="mySquadPlayers">
+    <div class="lobby-empty">
+      Your purchased players will appear here.
+    </div>
+  </div>
+
+</section>
+
+          <section class="auction-panel">
+            <div class="auction-panel-heading">
+              <div>
+                <span class="section-kicker">BID ACTIVITY</span>
+                <h2>LIVE BID HISTORY</h2>
+              </div>
+            </div>
+            <div class="auction-bid-history" id="auctionBidHistory">
+              <div class="lobby-empty">No bids yet.</div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="auction-completed-panel" id="auctionCompletedPanel" hidden>
+        <div class="auction-completed-mark">✓</div>
+        <span class="section-kicker">AUCTION ROUND FINISHED</span>
+        <h2 id="auctionCompletedTitle">PLAYER QUEUE COMPLETED</h2>
+        <p id="auctionCompletedText">
+          The first auction round has ended. Unsold players can return in the accelerated auction.
+        </p>
+        <button class="primary-button" id="startAcceleratedBtn" type="button" hidden>
+          START ACCELERATED AUCTION <span>→</span>
+        </button>
+        <button class="primary-button results-open-button"
+  id="viewFinalResultsBtn" type="button" hidden>
+  VIEW FINAL RESULTS →
+</button>
+      </section>
+
+<section class="team-management-panel" id="teamManagementPanel" hidden>
+
+  <div class="team-management-heading">
+    <span class="section-kicker">FRANCHISE MANAGEMENT</span>
+    <h2 id="teamManagementTitle">MY TEAM</h2>
+    <p>Select your Playing XI and assign your leadership.</p>
+  </div>
+
+  <div class="xi-summary">
+    <div><span>PLAYING XI</span><strong id="xiSelectedCount">0/11</strong></div>
+    <div><span>OVERSEAS</span><strong id="xiOverseasCount">0/4</strong></div>
+    <div><span>BENCH</span><strong id="xiBenchCount">0</strong></div>
+  </div>
+
+  <div class="xi-selection-section">
+    <div class="xi-section-heading">
+      <h3>YOUR SQUAD</h3>
+      <span>Select exactly 11 players</span>
+    </div>
+    <div id="xiPlayerList" class="xi-player-list">
+      Loading your players...
+    </div>
+  </div>
+
+  <div class="xi-leadership-section">
+    <h3>TEAM LEADERSHIP</h3>
+
+    <label for="xiCaptain">Captain</label>
+    <select id="xiCaptain"><option value="">Select Captain</option></select>
+
+    <label for="xiViceCaptain">Vice-Captain</label>
+    <select id="xiViceCaptain"><option value="">Select Vice-Captain</option></select>
+
+    <label for="xiWicketkeeper">Wicketkeeper</label>
+    <select id="xiWicketkeeper"><option value="">Select Wicketkeeper</option></select>
+
+    <button type="button" class="primary-button" id="savePlayingXIBtn"
+      onclick="saveMyPlayingXI()">
+      SAVE PLAYING XI
+    </button>
+
+    <p id="xiSaveMessage" class="xi-save-message"></p>
+  </div>
+
+  <div class="xi-bench-section">
+    <h3>BENCH PLAYERS</h3>
+    <div id="xiBenchList">Your remaining players will appear here.</div>
+  </div>
+
+</section>
+<!-- =========================================
+     FINAL AUCTION RESULTS
+========================================= -->
+
+<section class="auction-results-panel" id="auctionResultsPanel" hidden>
+
+  <div class="results-heading">
+    <div>
+      <span class="section-kicker">CRICHAMMER · OFFICIAL RECORD</span>
+      <h2>AUCTION RESULTS</h2>
+      <p id="resultsRoomInfo">Final auction report</p>
+    </div>
+
+    <button type="button" class="results-refresh-button"
+      id="refreshAuctionResultsBtn">
+      ↻ REFRESH
+    </button>
+  </div>
+
+  <div class="results-overview" id="resultsOverview">
+    Loading auction results...
+  </div>
+  <!-- =========================================
+     CRICHAMMER SQUAD INTELLIGENCE
+========================================= -->
+
+<section class="ch-squad-intelligence" id="squadIntelligence">
+
+  <div class="ch-intelligence-heading">
+    <div>
+      <span class="ch-intel-kicker">CRICHAMMER · SQUAD INTELLIGENCE</span>
+      <h2>WHO BUILT THE BEST SQUAD?</h2>
+      <p>Independent squad analysis. One final ranking.</p>
+    </div>
+
+    <div class="ch-intel-icon">✦</div>
+  </div>
+
+  <div class="ch-compare-intro">
+    <div class="ch-compare-copy">
+      <span class="ch-intel-label">THE ULTIMATE SQUAD TEST</span>
+      <h3>Compare. Analyse. Reveal.</h3>
+      <p>
+        Analyse every franchise across batting, bowling, all-rounders,
+        overseas balance and squad depth.
+      </p>
+    </div>
+
+    <button type="button" id="compareSquadsBtn" class="ch-compare-button">
+      <span class="ch-compare-button-icon">✦</span>
+      <span>COMPARE & REVEAL THE BEST SQUAD</span>
+      <span class="ch-compare-arrow">→</span>
+    </button>
+  </div>
+
+  <div id="squadComparisonLoading" class="ch-comparison-loading" hidden>
+    <div class="ch-loading-orbit">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <h3>COMPARING ALL SQUADS</h3>
+    <p id="squadComparisonLoadingText">
+      Analysing player statistics and squad balance...
+    </p>
+    <div class="ch-loading-track">
+      <div class="ch-loading-fill"></div>
+    </div>
+  </div>
+
+  <div id="squadComparisonResults" hidden>
+
+    <div class="ch-winner-banner">
+      <div class="ch-winner-confetti" id="squadWinnerConfetti"></div>
+      <span class="ch-winner-kicker">🏆 THE BEST OVERALL SQUAD</span>
+      <h2 id="squadWinnerName">TEAM NAME</h2>
+      <div class="ch-winner-score" id="squadWinnerScore">00/100</div>
+      <p>THE TOP-RANKED SQUAD OF THIS AUCTION</p>
+    </div>
+
+    <div class="ch-ranking-heading">
+      <div>
+        <span class="ch-intel-kicker">THE FINAL VERDICT</span>
+        <h3>FRANCHISE POWER RANKINGS</h3>
+      </div>
+      <span>BEST → WORST</span>
+    </div>
+
+    <div id="squadRankingList" class="ch-ranking-list"></div>
+
+    <div class="ch-awards-section">
+      <div class="ch-ranking-heading">
+        <div>
+          <span class="ch-intel-kicker">SPECIAL RECOGNITION</span>
+          <h3>AUCTION AWARDS</h3>
+        </div>
+      </div>
+      <div id="squadAwardsGrid" class="ch-awards-grid"></div>
+    </div>
+
+    <div class="ch-analysis-note">
+      <strong>HOW THE SCORES WORK</strong>
+      <p>
+        Scores are calculated from available player statistics and squad
+        composition. Missing player statistics are not treated as proven
+        performance. This is a squad-analysis estimate, not a prediction
+        of actual match results.
+      </p>
+    </div>
+
+    <button type="button" id="compareSquadsAgainBtn" class="ch-compare-again">
+      ↻ RUN COMPARISON AGAIN
+    </button>
+
+  </div>
+
+</section>
+
+  <div class="results-section">
+    <div class="results-section-heading">
+      <div>
+        <span class="section-kicker">FRANCHISE BREAKDOWN</span>
+        <h3>TEAM SQUADS</h3>
+      </div>
+      <span id="resultsFranchiseCount">0 FRANCHISES</span>
+    </div>
+
+    <div class="results-franchise-grid" id="resultsFranchiseGrid">
+      Loading franchise squads...
+    </div>
+  </div>
+
+  <div class="results-section">
+    <div class="results-section-heading">
+      <div>
+        <span class="section-kicker">UNPURCHASED PLAYERS</span>
+        <h3>UNSOLD PLAYERS</h3>
+      </div>
+      <span id="resultsUnsoldCount">0 PLAYERS</span>
+    </div>
+
+    <div class="results-unsold-list" id="resultsUnsoldList">
+      Loading unsold players...
+    </div>
+  </div>
+
+  <div class="results-section">
+    <div class="results-section-heading">
+      <div>
+        <span class="section-kicker">AUCTION TRANSPARENCY</span>
+        <h3>COMPLETE BID HISTORY</h3>
+      </div>
+      <span id="resultsBidCount">0 BIDS</span>
+    </div>
+
+    <div class="results-table-wrapper">
+      <table class="results-bid-table">
+        <thead>
+          <tr>
+            <th>PLAYER</th>
+            <th>FRANCHISE</th>
+            <th>OWNER</th>
+            <th>BID</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBidHistory">
+          <tr>
+            <td colspan="5">Loading bid history...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+      <p class="auction-footer-note">CRICHAMMER · CREATE. BID. CONQUER.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-brand">CRICHAMMER</div>
+    <p>CREATE. BID. CONQUER.</p>
+    <span>AN UNOFFICIAL IPL AUCTION SIMULATOR · MADE FOR THE LOVE OF CRICKET</span>
+  </footer>
+
+  <!-- CREATE ROOM MODAL -->
+  <div class="modal-overlay" id="createModal">
+    <div class="modal">
+
+      <button class="modal-close" data-close="createModal">×</button>
+
+      <span class="modal-kicker">START YOUR AUCTION</span>
+      <h2>CREATE A ROOM</h2>
+      <p class="modal-description">
+        Set up your auction and invite your friends.
+      </p>
+
+      <form id="createRoomForm">
+
+        <label for="createOwnerName">OWNER NAME</label>
+        <input
+          type="text"
+          id="createOwnerName"
+          placeholder="Enter your name"
+          maxlength="30"
+          required
+        >
+
+        <label>SELECT AUCTION FORMAT</label>
+
+        <div class="format-choice">
+          <label class="choice-card">
+            <input type="radio" name="auctionType" value="mega" checked>
+            <span>
+              <strong>MEGA AUCTION</strong>
+              <small>₹200 Crore · 500 Players</small>
+            </span>
+          </label>
+
+          <label class="choice-card">
+            <input type="radio" name="auctionType" value="mini">
+            <span>
+              <strong>MINI AUCTION</strong>
+              <small>₹100 Crore · 350 Players</small>
+            </span>
+          </label>
+        </div>
+
+        <button type="submit" class="primary-button modal-submit">
+          CONTINUE
+          <span>→</span>
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- JOIN ROOM MODAL -->
+  <div class="modal-overlay" id="joinModal">
+    <div class="modal">
+
+      <button class="modal-close" data-close="joinModal">×</button>
+
+      <span class="modal-kicker">YOUR FRIENDS ARE WAITING</span>
+      <h2>JOIN A ROOM</h2>
+      <p class="modal-description">
+        Enter the room code shared by your host.
+      </p>
+
+      <form id="joinRoomForm">
+
+        <label for="joinOwnerName">OWNER NAME</label>
+        <input
+          type="text"
+          id="joinOwnerName"
+          placeholder="Enter your name"
+          maxlength="30"
+          required
+        >
+
+        <label for="roomCode">ROOM CODE</label>
+        <input
+          type="text"
+          id="roomCode"
+          placeholder="ENTER ROOM CODE"
+          maxlength="10"
+          autocomplete="off"
+          required
+        >
+
+        <button type="submit" class="primary-button modal-submit">
+          JOIN AUCTION
+          <span>→</span>
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+  <!-- CRICHAMMER AUCTION ANNOUNCEMENT -->
+<div class="auction-announcement" id="auctionAnnouncement" hidden>
+  <div class="announcement-glow"></div>
+
+  <div class="announcement-content">
+    <span class="announcement-kicker" id="announcementKicker">
+      CRICHAMMER OFFICIAL AUCTION
+    </span>
+
+    <div class="announcement-status" id="announcementStatus">
+      SOLD!
+    </div>
+
+    <h2 id="announcementPlayerName">PLAYER NAME</h2>
+
+    <div class="announcement-team" id="announcementTeam">
+      TO RCB
+    </div>
+
+    <div class="announcement-owner" id="announcementOwner">
+      (OWNER NAME)
+    </div>
+
+    <div class="announcement-price" id="announcementPrice">
+      ₹0
+    </div>
+
+    <span class="announcement-footer" id="announcementFooter">
+      PLAYER SOLD
+    </span>
+  </div>
+</div>
+
+  <!-- STEP 1 DEMO NOTICE -->
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
